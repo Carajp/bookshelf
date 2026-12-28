@@ -1,4 +1,4 @@
-const CACHE = 'bookshelf-v2';
+const CACHE = 'bookshelf-v3';
 const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'store.js', 'library.js', 'drive.js', 'convert-worker.js',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'vendor/sql-wasm.js', 'vendor/sql-wasm.wasm', 'vendor/mobi.wasm'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));

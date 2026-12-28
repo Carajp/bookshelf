@@ -36,7 +36,8 @@ const Drive = (() => {
     if ((r.status === 429 || r.status === 403 || r.status >= 500) && tries < 4) {
       await new Promise(s => setTimeout(s, 1000 * 2 ** tries)); return get(url, tries + 1);
     }
-    throw new Error('Google Drive said ' + r.status);
+    const why = await r.json().then(j => j.error?.message).catch(() => '');
+    throw new Error(`Google Drive said ${r.status}. ${why || ''}`);
   }
 
   async function list(q, fields, progress) {
