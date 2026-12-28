@@ -210,9 +210,13 @@ function signInPrompt() { say('Sign in to fetch missing covers.', { label: 'Sign
 async function load(bytes) { lib = await Library.parse(bytes); }
 let updating = false;
 async function update() {
-  if (updating) return; updating = true;
+  if (updating) return say('Still working on the last request…');
   try {
+    // Say something at once: a blocked or lost Google window otherwise looks like a dead button.
+    if (!Drive.signedIn()) say('Opening Google sign-in… If no Google window appears, allow pop-ups for this site, reload and try again.');
     await Drive.signIn();
+    if (updating) return;
+    updating = true;
     if ($('#settings').open) history.back();
     const r = await Drive.sync(say);
     say('Reading the catalogue…');
@@ -222,8 +226,8 @@ async function update() {
     await Store.set('db', r.bytes); await Store.set('index', index); await Store.set('meta', meta);
     navigator.storage?.persist?.();
     say(''); render();
-  } catch (e) { say(e.message); }
-  finally { updating = false; }
+    updating = false;
+  } catch (e) { updating = false; say(e.message); }
 }
 async function allCovers() {
   try {
