@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f3a30">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Bookshelf</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>Bookshelf</h1>
+    <span id="count"></span>
+    <button id="settingsBtn" class="icon" aria-label="Settings">⚙</button>
+  </div>
+  <div class="tools">
+    <div class="searchbox">
+      <input id="q" type="search" placeholder="Do I have…  author, title or series" autocomplete="off" enterkeyhint="search">
+    </div>
+    <nav id="tabs">
+      <button data-v="authors" class="on">Authors</button>
+      <button data-v="titles">Titles</button>
+      <button data-v="recent">Newest</button>
+    </nav>
+  </div>
+</header>
+<div id="status" hidden></div>
+<main id="main"></main>
+<aside id="rail" aria-label="Jump to letter"></aside>
+<dialog id="book"></dialog>
+<dialog id="settings">
+  <button class="close" aria-label="Close">×</button>
+  <h2>Settings</h2>
+  <p id="asof"></p>
+  <button class="primary" id="syncBtn">Update library from Google Drive</button>
+  <button id="allCovers">Fetch all covers (use Wi-Fi: it can be a large download)</button>
+  <h3>Google sign-in</h3>
+  <label>OAuth client ID<input id="clientId" placeholder="…apps.googleusercontent.com" autocomplete="off" spellcheck="false"></label>
+  <p class="small">The app asks for read-only Drive access and cannot change anything. Setup steps are in the README.</p>
+  <h3>No sign-in yet?</h3>
+  <label class="filebtn">Open a metadata.db file<input type="file" id="dbFile"></label>
+  <h3>Tidy up</h3>
+  <button id="forget">Remove the library copy from this device</button>
+</dialog>
+<script src="vendor/sql-wasm.js"></script>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="store.js"></script>
+<script src="library.js"></script>
+<script src="drive.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
